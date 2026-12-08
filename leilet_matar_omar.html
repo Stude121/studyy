@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111d">
+<title>ليلة مطر | Omar Elhedaby</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{--gold:#d9b56d;--glass:rgba(7,17,29,.78);--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}
+body{margin:0;background:#050b12;color:#f4f2ed;font-family:'Cairo',sans-serif;min-height:100vh}
+button,input{font:inherit}
+.page{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.brand{font-weight:800;letter-spacing:.5px;color:var(--gold);font-size:21px}
+.clock{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:9px 16px;text-align:center;min-width:170px}
+.clock small{display:block;color:#aab7c4;font-size:11px}
+#clock{font-size:25px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.scene{height:470px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:linear-gradient(#091421 0%,#182a39 58%,#090e15 100%);box-shadow:0 24px 70px #0009}
+.skyglow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#8294a31c,transparent 60%)}
+.city{position:absolute;bottom:145px;left:0;right:0;height:155px;display:flex;align-items:end;gap:7px;padding:0 4%;opacity:.9}
+.building{flex:1;background:linear-gradient(90deg,#0a1722,#182a39,#0b1722);height:var(--h);position:relative;border-top:2px solid #31414d}
+.building:before{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(90deg,transparent 0 15px,#d9b56d55 16px 19px),repeating-linear-gradient(0deg,transparent 0 18px,#d9b56d44 19px 21px);opacity:.5}
+.street{position:absolute;bottom:0;left:0;right:0;height:155px;background:linear-gradient(#141c25,#080c12)}
+.street:before{content:"";position:absolute;top:20px;left:-20%;width:140%;height:4px;background:#dce5e91a;transform:perspective(120px) rotateX(15deg)}
+.roadline{position:absolute;top:86px;left:-10%;width:120%;height:5px;background:repeating-linear-gradient(90deg,#d7dce0 0 48px,transparent 48px 105px);opacity:.35;animation:road 1.4s linear infinite}
+@keyframes road{to{transform:translateX(105px)}}
+.car-wrap{position:absolute;z-index:4;bottom:62px;left:50%;transform:translateX(-50%);width:min(510px,88%);height:185px;filter:drop-shadow(0 15px 13px #000b)}
+.car{position:absolute;bottom:25px;left:0;right:0;height:105px}
+.body{position:absolute;bottom:18px;left:3%;right:3%;height:68px;background:linear-gradient(#64717a,#252f37 35%,#111820 80%);border:2px solid #89949a;border-radius:48px 62px 23px 20px;box-shadow:inset 0 7px 9px #ffffff22}
+.body:after{content:"";position:absolute;bottom:12px;left:9%;right:9%;height:7px;background:#d7b66e;border-radius:10px;opacity:.75}
+.roof{position:absolute;bottom:75px;left:24%;width:51%;height:58px;background:linear-gradient(#7c8a91,#303b43);clip-path:polygon(18% 0,78% 0,100% 100%,0 100%);border-top:3px solid #a5b0b5}
+.window{position:absolute;bottom:81px;left:31%;width:19%;height:42px;background:linear-gradient(135deg,#172c3a,#71818a);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);border:1px solid #a9b4b8}
+.window.two{left:52%;width:18%;clip-path:polygon(0 0,85% 0,100% 100%,0 100%)}
+.grille{position:absolute;bottom:34px;right:7%;width:44px;height:23px;border:3px solid #a9b1b5;border-radius:5px;background:repeating-linear-gradient(0deg,#111 0 3px,#89949a 4px 5px)}
+.bumper{position:absolute;bottom:15px;left:7%;right:7%;height:10px;background:#8b969b;border-radius:12px}
+.lamp{position:absolute;bottom:57px;right:2%;width:33px;height:19px;background:#fff4bb;border-radius:5px 15px 5px 5px;box-shadow:0 0 24px 12px #fff1a755}
+.lamp.left{right:auto;left:2%;border-radius:15px 5px 5px 5px}
+.beam{position:absolute;bottom:50px;right:-160px;width:180px;height:75px;background:linear-gradient(90deg,#fff2b344,transparent);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);filter:blur(4px)}
+.wheel{position:absolute;bottom:0;width:61px;height:61px;border:9px solid #090d12;border-radius:50%;background:radial-gradient(circle,#aab2b6 0 17%,#303940 19% 40%,#080b0f 42%);box-shadow:0 0 0 2px #6b7479}
+.wheel.one{left:15%}.wheel.two{right:15%}
+.wiper{position:absolute;z-index:7;top:65px;left:47%;width:6px;height:94px;background:#111820;border-radius:10px;transform-origin:50% 5%;transform:rotate(-32deg);box-shadow:0 0 2px #cbd3d5}
+.wiper:after{content:"";position:absolute;bottom:0;left:-8px;width:23px;height:7px;background:#202b33;border-radius:8px}
+.wiper.moving{animation:wipe .72s ease-in-out}
+@keyframes wipe{0%{transform:rotate(-32deg)}45%{transform:rotate(40deg)}100%{transform:rotate(-32deg)}}
+.rain{position:absolute;inset:-30px;z-index:8;pointer-events:none;background-image:repeating-linear-gradient(103deg,transparent 0 17px,#d9e7ef55 18px,#d9e7ef55 19px,transparent 20px 35px),repeating-linear-gradient(93deg,transparent 0 44px,#b9d0df44 45px,#b9d0df44 46px,transparent 47px 72px);background-size:90px 140px,140px 180px;animation:rain .34s linear infinite;opacity:.7}
+@keyframes rain{to{background-position:0 140px,0 180px}}
+.scene-label{position:absolute;z-index:10;top:18px;right:20px;background:#06111dcc;border:1px solid var(--line);padding:8px 14px;border-radius:12px;font-size:13px}
+.scene-label span{color:var(--gold)}
+.scene-bottom{position:absolute;z-index:10;bottom:14px;left:18px;color:#c8d0d6;font-size:12px;background:#07111dcc;padding:7px 12px;border-radius:10px}
+.panels{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(12px)}
+h2{font-size:19px;margin:0 0 14px;color:var(--gold)}
+.sub{color:#aeb9c3;font-size:12px;margin-top:-8px;margin-bottom:15px}
+.cassette{display:flex;align-items:center;gap:15px;background:linear-gradient(145deg,#29343c,#0c1218);border:1px solid #66727a;border-radius:14px;padding:15px;margin-bottom:14px}
+.tape{width:78px;height:56px;flex:none;border:3px solid #8d9699;border-radius:8px;background:linear-gradient(#131a20,#252d33);position:relative}
+.tape:before,.tape:after{content:"";position:absolute;top:16px;width:15px;height:15px;border:3px solid #b8c0c2;border-radius:50%;background:#20272c}
+.tape:before{left:10px}.tape:after{right:10px}
+.tape i{position:absolute;left:27px;right:27px;top:21px;height:5px;background:#a8b1b5}
+.cassette strong{display:block;font-size:14px}.cassette small{color:#aab5bd}
+.audio-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.file-label,.btn{border:1px solid #687783;background:#15222d;color:#f4f2ed;border-radius:11px;padding:9px 13px;cursor:pointer;font-size:13px}
+.file-label:hover,.btn:hover{border-color:var(--gold)}
+input[type=file]{display:none}
+audio{width:100%;height:36px;margin-top:10px}
+.timer-display{font-size:43px;font-weight:800;text-align:center;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:12px 0;color:#fff}
+.timer-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.timer-inputs label{font-size:12px;color:#aeb9c3}
+.timer-inputs input{width:100%;margin-top:5px;background:#0a141e;color:#fff;border:1px solid #364654;border-radius:10px;padding:10px;text-align:center}
+.actions{display:flex;gap:9px;margin-top:13px}.actions button{flex:1}
+.primary{background:#b68d49;color:#10151b;border-color:#d8b66f;font-weight:800}
+.status{text-align:center;color:#aeb9c3;font-size:12px;margin-top:10px;min-height:20px}
+footer{text-align:center;color:#9aa6af;font-size:12px;padding:24px 10px 12px}
+footer b{color:var(--gold);letter-spacing:1px}
+@media(max-width:760px){.page{padding:12px}.scene{height:390px}.panels{grid-template-columns:1fr}.brand{font-size:17px}.clock{min-width:135px}#clock{font-size:21px}.car-wrap{transform:translateX(-50%) scale(.82);width:120%;bottom:52px}.city{height:130px;bottom:125px}.street{height:135px}.timer-display{font-size:36px}}
+
+.view-controls{position:absolute;z-index:20;top:16px;left:16px;display:flex;gap:6px;flex-wrap:wrap;max-width:65%}
+.view-btn{background:#07111ddd;color:#e9edf0;border:1px solid #71808b88;border-radius:9px;padding:7px 11px;font-size:12px;cursor:pointer;font-family:inherit;backdrop-filter:blur(8px)}
+.view-btn.active,.view-btn:hover{background:#b68d49;color:#10151b;border-color:#e1c17d;font-weight:800}
+.interior-view{display:none;position:absolute;inset:0;z-index:6;overflow:hidden}
+.windshield-frame{position:absolute;inset:0 4% 80px;border:13px solid #101820;border-bottom:0;border-radius:22% 22% 0 0;box-shadow:inset 0 0 0 2px #7e8b9277}
+.dashboard{position:absolute;z-index:3;bottom:-10px;left:-4%;right:-4%;height:125px;background:linear-gradient(#3b454b,#111820 45%,#05090e);border-top:5px solid #77838a;border-radius:48% 48% 0 0 / 24% 24% 0 0;box-shadow:0 -12px 30px #0009}
+.dash-screen{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:116px;height:43px;border:2px solid #7b858a;border-radius:7px;background:#080d11;color:#d9b56d;text-align:center;font:700 11px monospace;padding:4px}
+.dash-screen b{font-size:17px;margin:0 5px}.dash-screen small{display:block;color:#aab6bd;font:9px Cairo}
+.dash-vents{position:absolute;top:34px;left:calc(50% - 100px);width:60px;height:18px;border-block:3px solid #111;background:repeating-linear-gradient(90deg,#9aa4aa 0 3px,transparent 3px 8px)}
+.dash-knobs{position:absolute;top:29px;right:calc(50% - 105px);display:flex;gap:9px}
+.dash-knobs i{width:18px;height:18px;border:3px solid #9aa3a8;border-radius:50%;background:#151d23}
+.steering-wheel{position:absolute;z-index:5;bottom:50px;left:11%;width:130px;height:130px;border:12px solid #111820;border-radius:50%;box-shadow:0 0 0 2px #8a969b,inset 0 0 0 2px #77838a}
+.steering-wheel:before,.steering-wheel:after{content:"";position:absolute;background:#141c22}
+.steering-wheel:before{width:9px;height:62px;left:47px;top:50px}
+.steering-wheel:after{height:9px;width:85px;left:10px;top:51px}
+.steering-wheel i{position:absolute;left:40px;top:40px;width:28px;height:28px;border-radius:50%;background:#89949a;border:5px solid #1a2228;z-index:2}
+.hood-edge{position:absolute;bottom:105px;left:35%;width:35%;height:30px;background:linear-gradient(#28343b,#111820);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);opacity:.9}
+.inside-wiper{position:absolute;z-index:4;top:20%;width:5px;height:115px;background:#111820;border-radius:8px;transform-origin:50% 0;box-shadow:0 0 2px #dce4e8}
+.left-wiper{left:45%;transform:rotate(-27deg)}.right-wiper{left:53%;transform:rotate(25deg)}
+.scene.view-interior .car-wrap{display:none}
+.scene.view-interior .interior-view{display:block}
+.scene.view-interior .city{bottom:145px;opacity:1;transform:scale(1.08)}
+.scene.view-interior .street{height:160px}
+.scene.view-interior .rain{opacity:.85}
+.scene.view-interior .scene-bottom{z-index:10}
+.scene.view-side .car-wrap{transform:translateX(-50%) scale(.94) rotateY(0deg)}
+.scene.view-side .body{height:58px;bottom:22px;border-radius:30px 35px 17px 17px}
+.scene.view-side .roof{left:27%;width:48%;height:68px;clip-path:polygon(8% 0,78% 0,100% 100%,0 100%)}
+.scene.view-side .window{left:31%;width:21%;height:48px}
+.scene.view-side .window.two{left:54%;width:17%}
+.scene.view-side .grille{display:none}
+.scene.view-side .lamp{width:20px;height:13px}
+.scene.view-side .wheel.one{left:18%}.scene.view-side .wheel.two{right:18%}
+.scene.view-side .beam{display:none}
+.scene.view-rear .grille{display:none}
+.scene.view-rear .lamp{background:#ff514b;box-shadow:0 0 22px 10px #ff302c66}
+.scene.view-rear .beam{display:none}
+.scene.view-rear .body{background:linear-gradient(#4a5961,#222d35 40%,#10171d)}
+.scene.view-rear .roof{background:linear-gradient(#68767e,#26333b)}
+@media(max-width:600px){.view-controls{max-width:75%;gap:4px}.view-btn{font-size:11px;padding:6px 8px}.steering-wheel{width:105px;height:105px;bottom:42px}.steering-wheel:before{left:35px;top:39px;height:50px}.steering-wheel:after{width:68px;left:7px;top:40px}.steering-wheel i{left:31px;top:31px;width:23px;height:23px}.dashboard{height:112px}}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="brand">ليلة مطر <span style="color:#e8e3d9">| جلسة مذاكرة هادئة</span></div>
+  <div class="clock"><small>التوقيت المحلي — بورسعيد</small><div id="clock">--:--:--</div></div>
+</header>
+
+<section class="scene view-front" id="scene" aria-label="مشاهد مختلفة للسيارة تحت المطر">
+  <div class="skyglow"></div>
+  <div class="view-controls" aria-label="اختيار زاوية المشاهدة">
+    <button class="view-btn active" data-view="front">أمامي</button>
+    <button class="view-btn" data-view="side">جانبي</button>
+    <button class="view-btn" data-view="rear">خلفي</button>
+    <button class="view-btn" data-view="interior">من الداخل</button>
+  </div>
+  <div class="city" id="city">
+    <div class="building" style="--h:75px"></div><div class="building" style="--h:120px"></div>
+    <div class="building" style="--h:92px"></div><div class="building" style="--h:145px"></div>
+    <div class="building" style="--h:83px"></div><div class="building" style="--h:112px"></div>
+    <div class="building" style="--h:68px"></div><div class="building" style="--h:130px"></div>
+  </div>
+  <div class="street"><div class="roadline"></div></div>
+  <div class="car-wrap">
+    <div class="wiper" id="wiper"></div>
+    <div class="car">
+      <div class="roof"></div><div class="window"></div><div class="window two"></div>
+      <div class="body"></div><div class="bumper"></div><div class="grille"></div>
+      <div class="lamp"></div><div class="lamp left"></div><div class="beam"></div>
+      <div class="wheel one"></div><div class="wheel two"></div>
+    </div>
+  </div>
+  <div class="interior-view" id="interiorView">
+    <div class="windshield-frame"></div>
+    <div class="inside-wiper left-wiper"></div><div class="inside-wiper right-wiper"></div>
+    <div class="steering-wheel"><i></i></div>
+    <div class="dashboard">
+      <div class="dash-screen">FM <b>98.8</b><small>تلاوة عطرة</small></div>
+      <div class="dash-vents"></div>
+      <div class="dash-knobs"><i></i><i></i><i></i></div>
+    </div>
+    <div class="hood-edge"></div>
+  </div>
+  <div class="rain"></div>
+  <div class="scene-label">الشارع الآن: <span id="streetName">شارع طرح البحر</span></div>
+  <div class="scene-bottom">صوت المطر • كاسيت قديم • مشوار ليلي</div>
+</section>
+
+<div class="panels">
+  <section class="panel">
+    <h2>📻 الكاسيت القديم</h2>
+    <p class="sub">اختار ملف التلاوة وملف المطر من جهازك لتشغيلهما معًا</p>
+    <div class="cassette">
+      <div class="tape"><i></i></div>
+      <div><strong>ذكريات الراديو القديم</strong><small>تلاوة قرآنية بصوت الشيخ محمود علي البنا</small></div>
+    </div>
+    <div class="audio-row">
+      <label class="file-label" for="quranFile">اختيار التلاوة</label>
+      <label class="file-label" for="rainFile">اختيار صوت المطر</label>
+      <input id="quranFile" type="file" accept="audio/*">
+      <input id="rainFile" type="file" accept="audio/*">
+    </div>
+    <audio id="quranAudio" controls></audio>
+    <audio id="rainAudio" controls loop></audio>
+    <p class="sub" style="margin:10px 0 0">ملحوظة: ملفات الصوت لا تأتي مرفقة بالموقع؛ أضف الملفات التي تملك حق استخدامها من جهازك.</p>
+  </section>
+
+  <section class="panel">
+    <h2>⏳ منبّه المذاكرة</h2>
+    <p class="sub">حدد المدة بالساعات والدقائق والثواني</p>
+    <div class="timer-display" id="timerDisplay">00:00:00</div>
+    <div class="timer-inputs">
+      <label>الساعات<input id="hours" type="number" min="0" max="99" value="1"></label>
+      <label>الدقائق<input id="minutes" type="number" min="0" max="59" value="0"></label>
+      <label>الثواني<input id="seconds" type="number" min="0" max="59" value="0"></label>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="startBtn">ابدأ المذاكرة</button>
+      <button class="btn" id="pauseBtn">إيقاف مؤقت</button>
+      <button class="btn" id="resetBtn">إعادة</button>
+    </div>
+    <div class="status" id="timerStatus">جاهز لجلسة تركيز جديدة</div>
+  </section>
+</div>
+
+<footer>صُمم بكل هدوء بواسطة <b>Omar Elhedaby</b> · 01288521209</footer>
+</div>
+<script>
+
+const scene=document.getElementById('scene');
+document.querySelectorAll('.view-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const view=btn.dataset.view;
+    scene.classList.remove('view-front','view-side','view-rear','view-interior');
+    scene.classList.add('view-'+view);
+    document.querySelectorAll('.view-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelector('.scene-bottom').textContent=
+      view==='interior'?'من داخل العربية • المطر على الزجاج • صوت الكاسيت':
+      view==='side'?'لقطة جانبية • العربية ماشية وسط المطر':
+      view==='rear'?'من الخلف • أضواء السيارة وسط الشارع':
+      'من الأمام • الكشافات منورة والطريق قدامك';
+  });
+});
+
+const clockEl=document.getElementById('clock');
+function updateClock(){
+  clockEl.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
+}
+updateClock();setInterval(updateClock,1000);
+
+const streets=['شارع طرح البحر','شارع فلسطين','شارع 23 يوليو','شارع الجمهورية','شارع محمد علي','شارع الثلاثيني','شارع النصر'];
+let streetIndex=0;
+setInterval(()=>{streetIndex=(streetIndex+1)%streets.length;document.getElementById('streetName').textContent=streets[streetIndex]},12000);
+
+const wiper=document.getElementById('wiper');
+setInterval(()=>{wiper.classList.remove('moving');void wiper.offsetWidth;wiper.classList.add('moving')},5000);
+
+function loadAudio(inputId,audioId){
+  const input=document.getElementById(inputId),audio=document.getElementById(audioId);
+  input.addEventListener('change',()=>{if(input.files&&input.files[0]){if(audio.dataset.url)URL.revokeObjectURL(audio.dataset.url);const url=URL.createObjectURL(input.files[0]);audio.src=url;audio.dataset.url=url;}});
+}
+loadAudio('quranFile','quranAudio');loadAudio('rainFile','rainAudio');
+
+let remaining=0,interval=null,running=false;
+const display=document.getElementById('timerDisplay'),status=document.getElementById('timerStatus');
+function formatTime(s){const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return [h,m,sec].map(v=>String(v).padStart(2,'0')).join(':')}
+function show(){display.textContent=formatTime(remaining)}
+function readInputs(){const h=Math.max(0,Math.min(99,parseInt(document.getElementById('hours').value)||0));const m=Math.max(0,Math.min(59,parseInt(document.getElementById('minutes').value)||0));const s=Math.max(0,Math.min(59,parseInt(document.getElementById('seconds').value)||0));return h*3600+m*60+s}
+function alarm(){
+  try{const ctx=new (window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach(t=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=880;gain.gain.setValueAtTime(.001,ctx.currentTime+t);gain.gain.exponentialRampToValueAtTime(.18,ctx.currentTime+t+.03);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.22);osc.start(ctx.currentTime+t);osc.stop(ctx.currentTime+t+.24)});}catch(e){}
+}
+function stop(){if(interval){clearInterval(interval);interval=null}running=false}
+document.getElementById('startBtn').addEventListener('click',()=>{
+  if(running)return;
+  if(remaining<=0)remaining=readInputs();
+  if(remaining<=0){status.textContent='حدد مدة أكبر من صفر أولًا';return}
+  running=true;status.textContent='وقت التركيز شغال — بالتوفيق';
+  interval=setInterval(()=>{remaining--;show();if(remaining<=0){stop();status.textContent='انتهت جلسة المذاكرة! خذ استراحة قصيرة';alarm()}},1000);
+});
+document.getElementById('pauseBtn').addEventListener('click',()=>{if(running){stop();status.textContent='تم الإيقاف المؤقت'}})
+document.getElementById('resetBtn').addEventListener('click',()=>{stop();remaining=readInputs();show();status.textContent='تمت إعادة ضبط المؤقت'})
+['hours','minutes','seconds'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(!running){remaining=readInputs();show()}}));
+remaining=readInputs();show();
+</script>
+</body>
+</html>
